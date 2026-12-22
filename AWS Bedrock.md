@@ -24,3 +24,65 @@ The Amazon Nova models are available in Amazon Bedrock:
 - **Nova Sonic:** A state-of-the-art speech model that enables real-time, human-like voice conversations with low latency and support for expressive voices
 
 In addition, the **Amazon Titan family of FMs** are available in Amazon Bedrock and have been trained on AWS curated datasets.
+
+## Access to additional Models
+
+Amazon Bedrock provides access to a diverse collection of FMs from leading AI companies including Anthropic, AI21 Labs, Cohere, Meta, and Stability AI. You can experiment with these models in the Amazon Bedrock console to evaluate their capabilities before implementation. When you select a model, you can integrate it into your applications by using the Amazon Bedrock API, which standardizes the interaction regardless of the model provider.
+
+All the infrastructure management required for model inference is managed by Amazon Bedrock. The service automatically scales to meet your application demands. This approach significantly reduces the technical barriers to implementing generative AI, because you don't need specialized knowledge about model deployment or optimization to achieve production-quality results.
+
+## Model Customization
+
+Amazon Bedrock offers multiple approaches to customize foundation models for your specific use cases without requiring deep machine learning expertise. Through fine-tuning, you can adapt models to your organization's specific style, terminology, and domain knowledge by training them on your own examples.
+
+For scenarios where you need models to access your proprietary information without retraining, Amazon Bedrock provides RAG capabilities. This technique enhances model responses by retrieving relevant information from your data sources and incorporating it into the generation process. The customization options ensure that the AI applications that you build reflect your organization's unique requirements and knowledge base.
+
+## Technical Concepts
+
+### 1. Foundational Models
+- Text, Image, Embeddings
+
+### 2. Tokens and token limits
+Each model in Amazon Bedrock has specific token limits that constrain the combined length of inputs and outputs. Understanding these limits is crucial for designing effective prompts and managing costs, because pricing is often based on token usage.
+
+### 3. Prompt Engineering
+
+### 4. Inference parameters
+- **Top-P** -- (limiting token selection to higher probability options)
+- **Top-K** -- (Top best matching words)
+- **Temperature** -- (controlling randomness)
+
+### 5. RAG
+RAG implementations typically involve creating a knowledge base, retrieving relevant information based on user queries, and incorporating this information into the context provided to the foundation model. This approach improves accuracy for domain-specific applications.
+
+### 6. Model Evaluation
+Amazon Bedrock provides evaluation tools that help you compare models and track performance over time. Effective evaluation requires defining clear metrics aligned with your application requirements and business objectives.
+
+### 7. Flows
+Flows in Amazon Bedrock are visual, no-code tools for orchestrating complex AI workflows. Users can design multi-step processes that combine different AI models, data sources, and logic operations. For example, a flow might extract information from a document, summarize it, and then generate a response based on that summary.
+
+### 8. Agents
+Agents in Amazon Bedrock are AI-powered assistants that combine foundation models with custom actions and knowledge bases to perform specific tasks. These agents can interpret user requests, access designated data sources, run predefined functions, and maintain conversation context while adhering to set parameters and security protocols.
+
+Consider a customer service agent built for an ecommerce platform: The agent accesses the product catalog, processes returns, tracks shipments, and answers policy questions. When a customer asks about returning a defective item, the agent checks the purchase history, explains the return policy, and initiates the return process through integrated backend systems.
+
+### 9. Security
+- IAM
+- Encryption at rest and in transit
+- VPC Endpoints
+- AWS KMS (Key management service)
+- Private Network Connectivity
+- Logs via Cloud Trail for auditing purpose
+
+For example, a healthcare organization uses Amazon Bedrock security features to process patient data securely. Their application runs in a private subnet, connects to Amazon Bedrock through VPC endpoints, and uses IAM roles to restrict model access. All data remains encrypted, and CloudTrail logs track every interaction for compliance requirements.
+
+### 10. Governance & Guardrails
+1. Control mechanisms to manage AI Model Usage
+2. Data Handling
+3. Compliance requirements
+4. Controls include model access restrictions, prompt validation rules, response filters
+
+A financial services company implements guardrails for their customer service assistant. The guardrails prevent the model from discussing unauthorized financial products, filter out sensitive information in responses, and maintain audit logs of all interactions. Usage quotas limit API calls per department, and prompt templates standardize customer interactions.
+
+
+
